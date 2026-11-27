@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SignInButton } from "@clerk/nextjs";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
-import { LuTrash2, LuPenSquare } from "react-icons/lu";
+import { LuTrash2, LuSquarePen } from "react-icons/lu";
 
 type btnSize = "default" | "lg" | "sm";
 
@@ -31,10 +31,8 @@ export function SubmitButton({
     >
       {pending ? (
         <>
-          <>
-            <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
-            Please wait...
-          </>
+          <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
+          Please wait...
         </>
       ) : (
         text
@@ -50,7 +48,7 @@ export const IconButton = ({ actionType }: { actionType: actionType }) => {
   const renderIcon = () => {
     switch (actionType) {
       case "edit":
-        return <LuPenSquare />;
+        return <LuSquarePen />;
       case "delete":
         return <LuTrash2 />;
       default:
@@ -65,8 +63,13 @@ export const IconButton = ({ actionType }: { actionType: actionType }) => {
       size="icon"
       variant="link"
       className="p-2 cursor-pointer"
+      disabled={pending}
     >
-      {pending ? <ReloadIcon className=" animate-spin" /> : renderIcon()}
+      {pending ? (
+        <Loader2Icon className="animate-spin" />
+      ) : (
+        renderIcon()
+      )}
     </Button>
   );
 };
